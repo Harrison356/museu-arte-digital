@@ -275,25 +275,33 @@ async function enviarFormulario() {
       createdAt: serverTimestamp()
     })
 
-    await emailjs.send(
-      "service_gp0sxwq",
-      "template_t2fs9sd",
-      {
-        instituicao: form.instituicao,
-        responsavel: form.responsavel,
-        email: form.email,
-        data: form.data,
-        horario: form.horario,
-        alunos: form.alunos
-      },
-      "oN2rgcDHercgp6D7g"
-    )
+    // ✅ O agendamento já foi salvo: a partir daqui é sucesso,
+    // mesmo que o e-mail de aviso falhe.
+    const dadosEmail = {
+      instituicao: form.instituicao,
+      responsavel: form.responsavel,
+      email: form.email,
+      data: form.data,
+      horario: form.horario,
+      alunos: form.alunos
+    }
 
     mensagem.value = textos[idioma.value].sucesso
 
     Object.keys(form).forEach(key => {
       form[key] = ""
     })
+
+    try {
+      await emailjs.send(
+        "service_gp0sxwq",
+        "template_t2fs9sd",
+        dadosEmail,
+        "oN2rgcDHercgp6D7g"
+      )
+    } catch (erroEmail) {
+      console.error("Agendamento salvo, mas o e-mail não foi enviado:", erroEmail)
+    }
 
     // 🔥 Atualiza lista
     await carregarAgendamentos()
@@ -327,14 +335,14 @@ h1 {
   text-align: center;
   margin-bottom: 40px;
   font-size: 2.4rem;
-  color: #1e3a5f;
+  color: var(--fg-1e3a5f);
   font-weight: 700;
 }
 
 .lista-agendamentos h2 {
   font-size: 2rem;
   margin-bottom: 28px;
-  color: #1e3a5f;
+  color: var(--fg-1e3a5f);
 }
 
 /* FORM */
@@ -344,7 +352,7 @@ form {
   flex-direction: column;
   gap: 18px;
 
-  background: white;
+  background: var(--bg-ffffff);
   padding: 40px;
   border-radius: 18px;
 
@@ -362,20 +370,20 @@ textarea {
   padding: 16px 18px;
 
   border-radius: 10px;
-  border: 1px solid #d6d6d6;
+  border: 1px solid var(--bd-d6d6d6);
 
   font-size: 1rem;
 
   transition: 0.2s ease;
-  background: #fafafa;
+  background: var(--bg-fafafa);
 }
 
 input:focus,
 select:focus,
 textarea:focus {
   outline: none;
-  border-color: #1e3a5f;
-  background: white;
+  border-color: var(--bd-1e3a5f);
+  background: var(--bg-ffffff);
 
   box-shadow:
     0 0 0 4px rgba(30,58,95,0.08);
@@ -394,7 +402,7 @@ textarea {
 button {
   padding: 16px;
 
-  background-color: #1e3a5f;
+  background-color: var(--bg-1e3a5f);
   color: white;
 
   border: none;
@@ -411,7 +419,7 @@ button {
 button:hover {
   transform: translateY(-2px);
 
-  background: #16314f;
+  background: var(--bg-16314f);
 }
 
 button:disabled {
@@ -437,7 +445,7 @@ button:disabled {
 /* CARD */
 
 .card-agendamento {
-  border: 1px solid #e5e5e5;
+  border: 1px solid var(--bd-e5e5e5);
 
   border-radius: 16px;
 
@@ -445,7 +453,7 @@ button:disabled {
 
   margin-bottom: 20px;
 
-  background: white;
+  background: var(--bg-ffffff);
 
   display: flex;
   flex-direction: column;
@@ -487,7 +495,7 @@ button:disabled {
 
 .vazio {
   text-align: center;
-  color: #777;
+  color: var(--fg-777777);
   margin-top: 30px;
   font-size: 1rem;
 }
