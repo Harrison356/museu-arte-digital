@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 import { idioma } from '../composables/useIdioma'
+import { tema, alternarTema } from '../composables/useTema'
 
 const scrolled = ref(false)
 
@@ -51,6 +52,30 @@ onUnmounted(() => {
       <div class="idioma">
         <button :class="{ ativo: idioma === 'pt' }" @click="idioma = 'pt'">PT</button>
         <button :class="{ ativo: idioma === 'en' }" @click="idioma = 'en'">EN</button>
+
+        <!-- BOTÃO TEMA (sol / lua) -->
+        <button
+          class="btn-tema"
+          @click="alternarTema"
+          :aria-label="tema === 'dark'
+            ? (idioma === 'pt' ? 'Ativar modo claro' : 'Switch to light mode')
+            : (idioma === 'pt' ? 'Ativar modo escuro' : 'Switch to dark mode')"
+          :title="tema === 'dark'
+            ? (idioma === 'pt' ? 'Modo claro' : 'Light mode')
+            : (idioma === 'pt' ? 'Modo escuro' : 'Dark mode')"
+        >
+          <!-- Sol (aparece no modo escuro) -->
+          <svg v-if="tema === 'dark'" viewBox="0 0 24 24" width="16" height="16" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <!-- Lua (aparece no modo claro) -->
+          <svg v-else viewBox="0 0 24 24" width="16" height="16" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
       </div>
     </div>
 
@@ -70,9 +95,9 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: white;
+  background: var(--bg-ffffff);
   z-index: 999;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--bd-eeeeee);
 }
 
 /* SCROLL */
@@ -100,7 +125,7 @@ header.active {
 
 .nav a {
   text-decoration: none;
-  color: #111;
+  color: var(--fg-111111);
   font-weight: 500;
 }
 
@@ -113,7 +138,7 @@ header.active {
 .idioma button {
   background: transparent;
   border: 1px solid #537bff;
-  color: #537bff;
+  color: var(--fg-537bff);
   padding: 4px 10px;
   border-radius: 6px;
   font-size: 12px;
@@ -124,6 +149,13 @@ header.active {
 .idioma button:hover {
   background: #537bff;
   color: white;
+}
+
+.idioma .btn-tema {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px;
 }
 
 .idioma .ativo {

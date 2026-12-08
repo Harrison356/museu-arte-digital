@@ -50,7 +50,7 @@ input {
 button {
   padding: 10px;
   width: 100%;
-  background: #1e3a5f;
+  background: var(--bg-1e3a5f);
   color: white;
   border: none;
   cursor: pointer;

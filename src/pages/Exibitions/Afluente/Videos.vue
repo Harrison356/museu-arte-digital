@@ -103,7 +103,7 @@ function fecharVideo() {
 
 .videos {
   padding: 40px 10%;
-  background-color: #d6b676;
+  background-color: var(--bg-d6b676);
   min-height: 100vh;
 }
 
@@ -195,7 +195,7 @@ function fecharVideo() {
   position: absolute;
   top: -40px;
   right: 0;
-  background: white;
+  background: var(--bg-ffffff);
   border: none;
   padding: 5px 10px;
   cursor: pointer;

@@ -89,7 +89,7 @@ onMounted(() => {
 
 <style scoped>
 .banho {
-  background: linear-gradient(to bottom, #247d8d, #64f0e9);
+  background: linear-gradient(to bottom, var(--bg-247d8d), var(--bg-64f0e9));
   padding: 50px 0;
 }
 
@@ -152,14 +152,14 @@ onMounted(() => {
 .texto h2 {
   margin-bottom: 25px;
   font-size: 24px;
-  color: #000000;
+  color: var(--fg-000000);
 }
 
 .texto p {
   margin-bottom: 20px;
   line-height: 1.7;
   font-size: 17px;
-  color: #000000;
+  color: var(--fg-000000);
 }
 
 /* IMAGENS */

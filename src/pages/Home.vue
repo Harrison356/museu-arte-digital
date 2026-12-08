@@ -123,7 +123,7 @@ const eventos = [
   padding-top: 30px;
   display: flex;
   flex-direction: column;
-  background-image: linear-gradient(#ffffff, #bbf7fa);
+  background-image: linear-gradient(var(--bg-ffffff), var(--bg-bbf7fa));
 }
 
 .container {
@@ -145,7 +145,7 @@ const eventos = [
 
 .header h1 {
   font-size: 38px;
-  color: #111;
+  color: var(--fg-111111);
 }
 
 /* HERO / CARROSSEL */
@@ -172,7 +172,7 @@ const eventos = [
 .eventos h2 {
   margin-bottom: 25px;
   font-size: 30px;
-  color: #111;
+  color: var(--fg-111111);
 }
 
 /* GRID */
@@ -189,7 +189,7 @@ const eventos = [
 /* CARD */
 
 .card {
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 18px;
   overflow: hidden;
   box-shadow: 0 8px 24px rgba(0,0,0,0.08);
@@ -213,11 +213,11 @@ const eventos = [
 .card-content h3 {
   margin-bottom: 10px;
   font-size: 20px;
-  color: #111;
+  color: var(--fg-111111);
 }
 
 .card-content p {
-  color: #555;
+  color: var(--fg-555555);
   font-size: 15px;
   line-height: 1.6;
 }

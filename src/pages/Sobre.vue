@@ -78,7 +78,7 @@ const textos = {
 <style scoped>
 .sobre {
   padding: 50px 20px 60px;
-  background-image: linear-gradient(#ffffff, #bbf7fa);
+  background-image: linear-gradient(var(--bg-ffffff), var(--bg-bbf7fa));
   min-height: 100vh;
 }
 
@@ -91,7 +91,7 @@ const textos = {
 h1 {
   margin-bottom: 25px;
   font-size: 28px;
-  color: #2c3e50;
+  color: var(--fg-2c3e50);
 }
 
 .imagem-museu {
@@ -106,18 +106,18 @@ h1 {
   text-align: justify;
   font-size: 18px;
   line-height: 1.6;
-  color: #333;
+  color: var(--fg-333333);
   margin-bottom: 30px;
 }
 
 h2 {
   margin-bottom: 15px;
-  color: #34495e;
+  color: var(--fg-34495e);
 }
 
 /* CARD DE LOCALIZAÇÃO */
 .localizacao-card {
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 16px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
   padding: 32px;
@@ -127,18 +127,18 @@ h2 {
 .titulo-localizacao {
   font-size: 22px;
   font-weight: 600;
-  color: #2c2c2c;
+  color: var(--fg-2c2c2c);
   margin-bottom: 16px;
 }
 
 .localizacao-card hr {
   border: none;
-  border-top: 1px solid #eee;
+  border-top: 1px solid var(--bd-eeeeee);
   margin-bottom: 16px;
 }
 
 .endereco-texto {
-  color: #555;
+  color: var(--fg-555555);
   margin-bottom: 24px;
   line-height: 1.6;
 }

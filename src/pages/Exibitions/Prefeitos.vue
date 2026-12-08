@@ -116,7 +116,7 @@ function irParaPrefeito(id) {
 
 <style scoped>
 .pagina {
-  background: #d6c08d;
+  background: var(--bg-d6c08d);
   min-height: 100vh;
   padding: 20px;
 }

@@ -630,7 +630,7 @@ function prev() {
 .timeline-container {
   min-height: 100vh;
   padding: 60px 20px;
-  background-color: #d8b06a;
+  background-color: var(--bg-d8b06a);
   background-size: cover;
   background-blend-mode: multiply;
 }
@@ -649,7 +649,7 @@ function prev() {
 .header h1 {
   font-size: 48px;
   letter-spacing: 8px;
-  color: rgb(0, 0, 0);
+  color: var(--fg-000000);
   font-weight: 300;
 }
 
@@ -658,7 +658,7 @@ function prev() {
   width: 125px;
   height: 30px;
   border-radius: 10%;
-  background: rgba(255,255,255,0.8);
+  background: var(--bg-rgba-255-255-255-0-8);
   border: none;
   font-size: 12px;
   cursor: pointer;
@@ -667,7 +667,7 @@ function prev() {
 
 .video-circle:hover {
   transform: scale(1.1);
-  background: white;
+  background: var(--bg-ffffff);
 }
 
 /* CARROSSEL */
@@ -687,7 +687,7 @@ function prev() {
 /* CARD */
 .card {
   height: 100%;
-  background: rgba(255, 255, 255, 0.45);
+  background: var(--bg-rgba-255-255-255-0-45);
   backdrop-filter: blur(8px);
   padding: 40px;
   border-radius: 12px;
@@ -721,7 +721,7 @@ function prev() {
 .controls button {
   margin: 0 15px;
   padding: 12px 30px;
-  background: rgba(255,255,255,0.6);
+  background: var(--bg-rgba-255-255-255-0-6);
   border: none;
   border-radius: 8px;
   cursor: pointer;
@@ -729,7 +729,7 @@ function prev() {
 }
 
 .controls button:hover {
-  background: white;
+  background: var(--bg-ffffff);
 }
 
 .controls button:disabled {

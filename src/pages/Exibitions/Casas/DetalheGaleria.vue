@@ -180,7 +180,7 @@ return this.fotos.find(f => f.id === id)
 .pagina{
 padding:50px 40px 40px;
 text-align:center;
-background: linear-gradient(to bottom, #247d8d, #64f0e9);
+background: linear-gradient(to bottom, var(--bg-247d8d), var(--bg-64f0e9));
 }
 
 .titulo{

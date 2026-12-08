@@ -95,7 +95,7 @@ const exposicoes = [
 <style scoped>
 .expo {
   padding: 50px 10%;
-  background-image: linear-gradient(#ffffff, #bbf7fa);
+  background-image: linear-gradient(var(--bg-ffffff), var(--bg-bbf7fa));
 }
 
 h1 {
@@ -112,7 +112,7 @@ h1 {
 
 .card {
   display: block;
-  background: white;
+  background: var(--bg-ffffff);
   overflow: hidden;
   transition: 0.4s ease;
   border-radius: 8px;

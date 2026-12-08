@@ -151,7 +151,7 @@ function enviarMensagem() {
   max-width: 85vw;
   height: 420px;
   max-height: 70vh;
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 16px;
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
   display: flex;
@@ -160,7 +160,7 @@ function enviarMensagem() {
 }
 
 .topo {
-  background: #1e3a5f;
+  background: var(--bg-1e3a5f);
   color: white;
   padding: 14px 16px;
   display: flex;
@@ -186,7 +186,7 @@ function enviarMensagem() {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  background: #f5f7fb;
+  background: var(--bg-f5f7fb);
 }
 
 .balao {
@@ -199,8 +199,8 @@ function enviarMensagem() {
 
 .balao.bot {
   align-self: flex-start;
-  background: white;
-  color: #222;
+  background: var(--bg-ffffff);
+  color: var(--fg-222222);
   border-bottom-left-radius: 4px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
@@ -224,7 +224,7 @@ function enviarMensagem() {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #aaa;
+  background: var(--bg-aaaaaa);
   animation: piscar 1s infinite ease-in-out;
 }
 
@@ -244,7 +244,7 @@ function enviarMensagem() {
 /* ENTRADA */
 .entrada {
   display: flex;
-  border-top: 1px solid #eee;
+  border-top: 1px solid var(--bd-eeeeee);
   padding: 10px;
   gap: 8px;
 }
@@ -252,7 +252,7 @@ function enviarMensagem() {
 .entrada input {
   flex: 1;
   padding: 10px 12px;
-  border: 1px solid #d6d6d6;
+  border: 1px solid var(--bd-d6d6d6);
   border-radius: 10px;
   font-size: 14px;
   outline: none;

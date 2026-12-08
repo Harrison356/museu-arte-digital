@@ -12,7 +12,7 @@ html, body, #app {
 
 body {
   font-family: Arial, sans-serif;
-  background-color: #f5f5f5;
+  background-color: var(--bg-f5f5f5);
   overflow-x: hidden; /* evita scroll lateral */
 }
 
@@ -65,7 +65,7 @@ h2 {
 p {
   font-size: var(--font-text);
   line-height: 1.5;
-  color: #444;
+  color: var(--fg-444444);
 }
 
 /* IMAGENS */
@@ -101,7 +101,7 @@ img {
 /* CARDS */
 .card {
   border-radius: 12px;
-  background: #ffffff;
+  background: var(--bg-ffffff);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
   overflow: hidden;
   transition: 0.3s;

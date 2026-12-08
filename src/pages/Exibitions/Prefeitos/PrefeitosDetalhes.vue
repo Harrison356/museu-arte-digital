@@ -287,7 +287,7 @@ function irProximo() {
 
 <style scoped>
 .detalhe {
-  background: #d6c08d;
+  background: var(--bg-d6c08d);
   min-height: 100vh;
   padding: 50px 40px 40px;
   text-align: center;
@@ -296,7 +296,7 @@ function irProximo() {
 .card {
   max-width: 800px;
   margin: auto;
-  background: rgba(255,255,255,0.3);
+  background: var(--bg-rgba-255-255-255-0-3);
   padding: 20px;
   border-radius: 10px;
 }
@@ -318,7 +318,7 @@ function irProximo() {
 }
 
 .nav button:hover {
-  background: white;
+  background: var(--bg-ffffff);
   color: #d6c08d;
 }
 

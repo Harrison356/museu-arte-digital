@@ -38,7 +38,7 @@ const ChatBot = defineAsyncComponent(() => import('./components/ChatBot.vue'))
 /* BASE */
 body {
   font-family: 'Inter', sans-serif;
-  background: #ffffff;
+  background: var(--bg-ffffff);
 }
 
 /* APP */

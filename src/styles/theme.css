@@ -1,0 +1,130 @@
+/* 🌗 TEMA CLARO / ESCURO
+   Gerado a partir das cores originais do site.
+   Tema claro = cores originais; tema escuro = html.dark */
+
+:root {
+  color-scheme: light;
+  --bd-1e3a5f: #1e3a5f;
+  --bd-cccccc: #cccccc;
+  --bd-d6d6d6: #d6d6d6;
+  --bd-e5e5e5: #e5e5e5;
+  --bd-eeeeee: #eeeeee;
+  --bg-111827: #111827;
+  --bg-16314f: #16314f;
+  --bg-1e3a5f: #1e3a5f;
+  --bg-247d8d: #247d8d;
+  --bg-64f0e9: #64f0e9;
+  --bg-8ad88d: #8ad88d;
+  --bg-aaaaaa: #aaaaaa;
+  --bg-bbf7fa: #bbf7fa;
+  --bg-c7f8c7: #c7f8c7;
+  --bg-d3b0c8: #d3b0c8;
+  --bg-d6b676: #d6b676;
+  --bg-d6c08d: #d6c08d;
+  --bg-d8b06a: #d8b06a;
+  --bg-d9b36a: #d9b36a;
+  --bg-e8c98b: #e8c98b;
+  --bg-f3f4f6: #f3f4f6;
+  --bg-f5f5f5: #f5f5f5;
+  --bg-f5f7fb: #f5f7fb;
+  --bg-f8a443: #f8a443;
+  --bg-f8c7f6: #f8c7f6;
+  --bg-fafafa: #fafafa;
+  --bg-fef9c3: #fef9c3;
+  --bg-ffddaa: #ffddaa;
+  --bg-ffffff: #ffffff;
+  --bg-rgba-255-255-255-0-3: rgba(255,255,255,0.3);
+  --bg-rgba-255-255-255-0-45: rgba(255,255,255,0.45);
+  --bg-rgba-255-255-255-0-6: rgba(255,255,255,0.6);
+  --bg-rgba-255-255-255-0-8: rgba(255,255,255,0.8);
+  --fg-000000: #000000;
+  --fg-111111: #111111;
+  --fg-111827: #111827;
+  --fg-1e3a5f: #1e3a5f;
+  --fg-222222: #222222;
+  --fg-2c2c2c: #2c2c2c;
+  --fg-2c3e50: #2c3e50;
+  --fg-333333: #333333;
+  --fg-34495e: #34495e;
+  --fg-444444: #444444;
+  --fg-4b5563: #4b5563;
+  --fg-537bff: #537bff;
+  --fg-555555: #555555;
+  --fg-6b7280: #6b7280;
+  --fg-777777: #777777;
+  --fill-1e3a5f: #1e3a5f;
+  --fill-3b6ea5: #3b6ea5;
+  --fill-6b7280: #6b7280;
+  --stroke-9ca3af: #9ca3af;
+  --stroke-e5e7eb: #e5e7eb;
+}
+
+html.dark {
+  color-scheme: dark;
+  --bd-1e3a5f: #5b82c0;
+  --bd-cccccc: #3a404a;
+  --bd-d6d6d6: #3a404a;
+  --bd-e5e5e5: #3a404a;
+  --bd-eeeeee: #2a2f38;
+  --bg-111827: #374151;
+  --bg-16314f: #3a659e;
+  --bg-1e3a5f: #2b5286;
+  --bg-247d8d: #0f3a42;
+  --bg-64f0e9: #16504f;
+  --bg-8ad88d: #1d4320;
+  --bg-aaaaaa: #4b5563;
+  --bg-bbf7fa: #0f2a2e;
+  --bg-c7f8c7: #24402a;
+  --bg-d3b0c8: #3b2a36;
+  --bg-d6b676: #4a3c22;
+  --bg-d6c08d: #4a3f22;
+  --bg-d8b06a: #4a3a1c;
+  --bg-d9b36a: #3d3016;
+  --bg-e8c98b: #4a3a1c;
+  --bg-f3f4f6: #1f242d;
+  --bg-f5f5f5: #0f1217;
+  --bg-f5f7fb: #1b2029;
+  --bg-f8a443: #4a2c0b;
+  --bg-f8c7f6: #432e44;
+  --bg-fafafa: #1b2029;
+  --bg-fef9c3: #3a3210;
+  --bg-ffddaa: #3a2a14;
+  --bg-ffffff: #161a21;
+  --bg-rgba-255-255-255-0-3: rgba(22,26,33,0.3);
+  --bg-rgba-255-255-255-0-45: rgba(22,26,33,0.45);
+  --bg-rgba-255-255-255-0-6: rgba(22,26,33,0.6);
+  --bg-rgba-255-255-255-0-8: rgba(22,26,33,0.8);
+  --fg-000000: #f3f4f6;
+  --fg-111111: #f3f4f6;
+  --fg-111827: #f3f4f6;
+  --fg-1e3a5f: #9cbcf0;
+  --fg-222222: #f3f4f6;
+  --fg-2c2c2c: #e5e7eb;
+  --fg-2c3e50: #e5e7eb;
+  --fg-333333: #e5e7eb;
+  --fg-34495e: #e5e7eb;
+  --fg-444444: #d1d5db;
+  --fg-4b5563: #d1d5db;
+  --fg-537bff: #8aa6ff;
+  --fg-555555: #d1d5db;
+  --fg-6b7280: #9ca3af;
+  --fg-777777: #9ca3af;
+  --fill-1e3a5f: #6f9ad6;
+  --fill-3b6ea5: #a9c6f0;
+  --fill-6b7280: #9ca3af;
+  --stroke-9ca3af: #6b7280;
+  --stroke-e5e7eb: #2a2f38;
+}
+
+html.dark body {
+  background: #0f1217 !important;
+  color: #e5e7eb;
+}
+
+/* Transição suave ao trocar de tema */
+html.trocando-tema,
+html.trocando-tema *,
+html.trocando-tema *::before,
+html.trocando-tema *::after {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease !important;
+}
