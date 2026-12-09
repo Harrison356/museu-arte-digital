@@ -1,10 +1,13 @@
 <script setup>
 import { ref, nextTick } from 'vue'
-import {
-  respostasChatbot,
-  respostaPadrao,
-  mensagemBoasVindas
-} from '../data/chatbotRespostas'
+import { mensagemBoasVindas } from '../data/chatbotRespostas'
+import { buscarResposta } from '../utils/buscarResposta'
+import { idioma } from '../composables/useIdioma'
+
+const textosUI = {
+  pt: { titulo: '💬 Assistente do Museu', placeholder: 'Digite sua pergunta...', enviar: 'Enviar', abrir: 'Abrir chat', fechar: 'Fechar chat' },
+  en: { titulo: '💬 Museum Assistant', placeholder: 'Type your question...', enviar: 'Send', abrir: 'Open chat', fechar: 'Close chat' }
+}
 
 const aberto = ref(false)
 const jaAbriu = ref(false)
@@ -13,28 +16,6 @@ const textoInput = ref('')
 const listaMensagens = ref(null)
 
 const mensagens = ref([])
-
-// intervalo de marcas de acento combinadas (Unicode 768 a 879), usado para remover acentos após normalize('NFD')
-const REGEX_ACENTOS = new RegExp('[' + String.fromCharCode(768) + '-' + String.fromCharCode(879) + ']', 'g')
-
-function normalizar(texto) {
-  return texto
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(REGEX_ACENTOS, '')
-}
-
-function buscarResposta(pergunta) {
-  const perguntaNormalizada = normalizar(pergunta)
-
-  const encontrada = respostasChatbot.find(item =>
-    item.palavrasChave.some(palavra =>
-      perguntaNormalizada.includes(normalizar(palavra))
-    )
-  )
-
-  return encontrada ? encontrada.resposta : respostaPadrao
-}
 
 async function rolarParaFinal() {
   await nextTick()
@@ -48,7 +29,7 @@ function toggleChat() {
 
   if (aberto.value && !jaAbriu.value) {
     jaAbriu.value = true
-    mensagens.value.push({ autor: 'bot', texto: mensagemBoasVindas })
+    mensagens.value.push({ autor: 'bot', texto: mensagemBoasVindas[idioma.value] })
     rolarParaFinal()
   }
 }
@@ -65,7 +46,8 @@ function enviarMensagem() {
 
   setTimeout(() => {
     digitando.value = false
-    mensagens.value.push({ autor: 'bot', texto: buscarResposta(texto) })
+    const resposta = buscarResposta(texto, idioma.value)
+    mensagens.value.push({ autor: 'bot', texto: resposta.texto, link: resposta.link })
     rolarParaFinal()
   }, 600)
 }
@@ -78,7 +60,7 @@ function enviarMensagem() {
     <div v-if="aberto" class="janela">
 
       <div class="topo">
-        <span>💬 Assistente do Museu</span>
+        <span>{{ textosUI[idioma].titulo }}</span>
         <button class="fechar" @click="toggleChat">✕</button>
       </div>
 
@@ -89,6 +71,21 @@ function enviarMensagem() {
           :class="['balao', msg.autor]"
         >
           {{ msg.texto }}
+
+          <template v-if="msg.link">
+            <a
+              v-if="msg.link.externo"
+              :href="msg.link.externo"
+              target="_blank"
+              rel="noopener"
+              class="link-resposta"
+            >{{ msg.link.rotulo }} ↗</a>
+            <RouterLink
+              v-else
+              :to="msg.link.rota"
+              class="link-resposta"
+            >{{ msg.link.rotulo }} →</RouterLink>
+          </template>
         </div>
 
         <div v-if="digitando" class="balao bot digitando">
@@ -100,15 +97,15 @@ function enviarMensagem() {
         <input
           v-model="textoInput"
           type="text"
-          placeholder="Digite sua pergunta..."
+          :placeholder="textosUI[idioma].placeholder"
         />
-        <button type="submit">Enviar</button>
+        <button type="submit">{{ textosUI[idioma].enviar }}</button>
       </form>
 
     </div>
 
     <!-- BOTÃO FLUTUANTE -->
-    <button class="botao-flutuante" @click="toggleChat" :aria-label="aberto ? 'Fechar chat' : 'Abrir chat'">
+    <button class="botao-flutuante" @click="toggleChat" :aria-label="aberto ? textosUI[idioma].fechar : textosUI[idioma].abrir">
       {{ aberto ? '✕' : '💬' }}
     </button>
 
@@ -203,6 +200,23 @@ function enviarMensagem() {
   color: var(--fg-222222);
   border-bottom-left-radius: 4px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.link-resposta {
+  display: block;
+  width: fit-content;
+  margin-top: 8px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #537bff;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link-resposta:hover {
+  background: #3f63e0;
 }
 
 .balao.usuario {
