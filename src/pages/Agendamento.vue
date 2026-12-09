@@ -169,7 +169,7 @@ const textos = {
     observacoes: "Observações",
     enviando: "Enviando...",
     enviarSolicitacao: "Enviar Solicitação",
-    datasJaSolicitadas: "Datas Já Solicitadas",
+    datasJaSolicitadas: "Últimos Agendamentos",
     nenhumAgendamento: "Nenhum agendamento encontrado.",
     data: "Data:",
     horario: "Horário:",
@@ -195,7 +195,7 @@ const textos = {
     observacoes: "Notes",
     enviando: "Sending...",
     enviarSolicitacao: "Submit Request",
-    datasJaSolicitadas: "Already Requested Dates",
+    datasJaSolicitadas: "Latest Bookings",
     nenhumAgendamento: "No appointments found.",
     data: "Date:",
     horario: "Time:",
@@ -230,10 +230,16 @@ async function carregarAgendamentos() {
   try {
     const snapshot = await getDocs(collection(db, "agendamentos"))
 
-    agendamentos.value = snapshot.docs.map(doc => ({
-      id: doc.id,
-      ...doc.data()
-    }))
+    // Mostra só os 3 pedidos mais recentes (pela data em que foram enviados)
+    const criadoEm = item => item.createdAt?.toMillis?.() ?? 0
+
+    agendamentos.value = snapshot.docs
+      .map(doc => ({
+        id: doc.id,
+        ...doc.data()
+      }))
+      .sort((a, b) => criadoEm(b) - criadoEm(a))
+      .slice(0, 3)
 
   } catch (error) {
     console.error("Erro ao carregar agendamentos:", error)
