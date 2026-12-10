@@ -73,7 +73,7 @@ onMounted(() => {
         <div class="imagens fade-in">
 
   <router-link to="/videos" class="card">
-    <img src="/src/assets/mapa-antigo.webp" alt="">
+    <img src="../../assets/mapa-antigo.webp" :alt="textos[idioma].videos" loading="lazy" decoding="async">
     <div class="overlay">
       <h3>{{ textos[idioma].videos }}</h3>
       <span>{{ textos[idioma].videosDesc }}</span>
@@ -81,7 +81,7 @@ onMounted(() => {
   </router-link>
 
   <router-link to="/linhatempo" class="card">
-    <img src="/src/assets/linha-tempo.webp" alt="">
+    <img src="../../assets/linha-tempo.webp" :alt="textos[idioma].linha" loading="lazy" decoding="async">
     <div class="overlay">
       <h3>{{ textos[idioma].linha }}</h3>
       <span>{{ textos[idioma].linhaDesc }}</span>

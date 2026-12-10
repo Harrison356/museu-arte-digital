@@ -121,7 +121,7 @@ v-for="foto in fotos"
 :key="foto.id"
 @click="abrir(foto)"
 >
-<img :src="foto.img" />
+<img :src="foto.img" :alt="`${textos[idioma].titulo} ${foto.id}`" loading="lazy" decoding="async" />
 </div>
 
 </div>

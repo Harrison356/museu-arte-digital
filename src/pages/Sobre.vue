@@ -7,6 +7,8 @@
         src="https://www.manaus.am.gov.br/wp-content/uploads/2023/01/Museu-da-Cidade-de-Manaus-reabre-com-exposicao-artistica-e-visitas-monitoradas.jpg"
         :alt="textos[idioma].titulo"
         class="imagem-museu"
+        loading="lazy"
+        decoding="async"
       />
       </center>
       <div class="conteudo">

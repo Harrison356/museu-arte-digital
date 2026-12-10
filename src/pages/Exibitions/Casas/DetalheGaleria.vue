@@ -14,7 +14,7 @@
 
 <div class="conteudo">
 
-<img :src="item.img" class="imagem"/>
+<img :src="item.img" :alt="item.titulo[idioma]" class="imagem"/>
 
 <p class="texto">
 {{ item.descricao[idioma] }}

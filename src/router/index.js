@@ -42,23 +42,23 @@ const routes = [
   },
 
   // Exposições
-  { path: '/afluente', component: Afluente },
-  { path: '/cabecas', component: Cabecas },
-  { path: '/arqueologia', component: Arqueologia },
-  { path: '/rios', component: Rios },
-  { path: '/aneis', component: Aneis },
-  { path: '/banho', component: Banho },
-  { path: '/prefeitos', component: Prefeitos },
+  { path: '/afluente', component: Afluente, meta: { title: 'Afluentes dos Rios | Museu de Manaus' } },
+  { path: '/cabecas', component: Cabecas, meta: { title: 'Casas - Cabeças | Museu de Manaus' } },
+  { path: '/arqueologia', component: Arqueologia, meta: { title: 'Arqueologia | Museu de Manaus' } },
+  { path: '/rios', component: Rios, meta: { title: 'Rios Voadores | Museu de Manaus' } },
+  { path: '/aneis', component: Aneis, meta: { title: 'Anéis de Crescimento | Museu de Manaus' } },
+  { path: '/banho', component: Banho, meta: { title: 'Banho de Origens | Museu de Manaus' } },
+  { path: '/prefeitos', component: Prefeitos, meta: { title: 'Sala dos Prefeitos | Museu de Manaus' } },
 
   // Subpáginas
-  { path: '/videos', component: Videos },
-  { path: '/galeria', component: Galeria },
-  { path: '/galeria/:id', component: DetalheGaleria },
-  { path: '/linhatempo', component: LinhaTempo },
-  { path: '/prefeitos/:id', component: PrefeitosDetalhes },
+  { path: '/videos', component: Videos, meta: { title: 'Vídeos | Museu de Manaus' } },
+  { path: '/galeria', component: Galeria, meta: { title: 'Galeria | Museu de Manaus' } },
+  { path: '/galeria/:id', component: DetalheGaleria, meta: { title: 'Galeria | Museu de Manaus' } },
+  { path: '/linhatempo', component: LinhaTempo, meta: { title: 'Linha do Tempo | Museu de Manaus' } },
+  { path: '/prefeitos/:id', component: PrefeitosDetalhes, meta: { title: 'Sala dos Prefeitos | Museu de Manaus' } },
 
   // 404
-  { path: '/:pathMatch(.*)*', component: NotFound }
+  { path: '/:pathMatch(.*)*', component: NotFound, meta: { title: 'Página não encontrada | Museu de Manaus' } }
 ]
 
 const router = createRouter({

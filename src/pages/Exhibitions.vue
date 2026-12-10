@@ -71,7 +71,7 @@ const exposicoes = [
           :to="expo.rota"
           class="card"
         >
-          <img :src="expo.imagem" />
+          <img :src="expo.imagem" :alt="expo.titulo[idioma]" loading="lazy" decoding="async" />
           <div class="info">
             <h3>{{ expo.titulo[idioma] }}</h3>
             <p>{{ expo.descricao[idioma] }}</p>
@@ -80,7 +80,7 @@ const exposicoes = [
 
         <!-- Se não tiver rota → card normal -->
         <div v-else class="card">
-          <img :src="expo.imagem" />
+          <img :src="expo.imagem" :alt="expo.titulo[idioma]" loading="lazy" decoding="async" />
           <div class="info">
             <h3>{{ expo.titulo[idioma] }}</h3>
             <p>{{ expo.descricao[idioma] }}</p>

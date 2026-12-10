@@ -37,7 +37,7 @@ onUnmounted(() => {
   <header :class="{ active: scrolled }">
 
     <!-- LOGO -->
-    <img src="/logo-museu.jpeg" class="logo" />
+    <RouterLink to="/" aria-label="Início"><img src="/logo-museu.webp" class="logo" alt="Museu da Cidade de Manaus" width="47" height="45" /></RouterLink>
 
     <!-- MENU -->
     <div class="menu">

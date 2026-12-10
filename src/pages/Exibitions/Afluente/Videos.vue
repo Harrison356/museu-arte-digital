@@ -26,7 +26,7 @@
       >
         <img 
           :src="`https://img.youtube.com/vi/${video.id}/hqdefault.jpg`" 
-          alt="thumbnail"
+          :alt="video.titulo[idioma]" loading="lazy" decoding="async"
         />
         <p>{{ video.titulo[idioma] }}</p>
       </div>

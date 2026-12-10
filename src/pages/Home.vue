@@ -10,7 +10,7 @@
 
       <!-- HERO / CARROSSEL -->
       <div class="carousel">
-        <img :src="imagens[currentSlide]" alt="slide" />
+        <img :src="imagens[currentSlide]" :alt="textos[idioma].titulo" fetchpriority="high" />
       </div>
 
       <!-- EVENTOS -->
@@ -19,7 +19,7 @@
 
         <div class="grid grid-3">
           <div class="card" v-for="(evento, index) in eventos" :key="index">
-            <img :src="evento.img" />
+            <img :src="evento.img" :alt="evento.titulo[idioma]" loading="lazy" decoding="async" />
 
             <div class="card-content">
               <h3>{{ evento.titulo[idioma] }}</h3>

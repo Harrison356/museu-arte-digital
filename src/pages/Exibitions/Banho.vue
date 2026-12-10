@@ -73,7 +73,7 @@ onMounted(() => {
         <div class="imagens fade-in">
 
   <router-link to="/galeria" class="card">
-    <img src="/src/assets/banho.webp" alt="">
+    <img src="../../assets/banho.webp" :alt="textos[idioma].videos" loading="lazy" decoding="async">
     <div class="overlay">
       <h3>{{ textos[idioma].videos }}</h3>
       <span>{{ textos[idioma].videosDesc }}</span>
