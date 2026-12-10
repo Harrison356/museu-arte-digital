@@ -45,10 +45,16 @@ input {
   width: 100%;
   margin: 10px 0;
   padding: 10px;
+  font-size: 16px; /* evita zoom automático no iPhone */
+  font-family: inherit;
+  border: 1px solid var(--bd-cccccc, #ccc);
+  border-radius: 6px;
 }
 
 button {
   padding: 10px;
+  font-size: 16px;
+  border-radius: 6px;
   width: 100%;
   background: var(--bg-1e3a5f);
   color: white;

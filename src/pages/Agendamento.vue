@@ -5,79 +5,137 @@
 
     <form @submit.prevent="enviarFormulario">
 
-      <input
-        v-model="form.instituicao"
-        type="text"
-        :placeholder="textos[idioma].instituicao"
-        required
-      />
+      <label class="campo">
+        <span>{{ textos[idioma].instituicao }}</span>
+        <input
+          v-model="form.instituicao"
+          type="text"
+          autocomplete="organization"
+          required
+        />
+      </label>
 
-      <input
-        v-model="form.cnpj"
-        type="text"
-        placeholder="CNPJ"
-        required
-      />
+      <label class="campo">
+        <span>CNPJ</span>
+        <input
+          :value="form.cnpj"
+          @input="form.cnpj = mascaraCnpj($event.target.value); $event.target.value = form.cnpj"
+          type="text"
+          inputmode="numeric"
+          placeholder="00.000.000/0000-00"
+          maxlength="18"
+          pattern="\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}"
+          :title="textos[idioma].cnpjInvalido"
+          required
+        />
+      </label>
 
-      <input
-        v-model="form.responsavel"
-        type="text"
-        :placeholder="textos[idioma].responsavel"
-        required
-      />
+      <label class="campo">
+        <span>{{ textos[idioma].responsavel }}</span>
+        <input
+          v-model="form.responsavel"
+          type="text"
+          autocomplete="name"
+          required
+        />
+      </label>
 
-      <input
-        v-model="form.telefone"
-        type="tel"
-        :placeholder="textos[idioma].telefone"
-        required
-      />
+      <div class="linha-dupla">
+        <label class="campo">
+          <span>{{ textos[idioma].telefone }}</span>
+          <input
+            :value="form.telefone"
+            @input="form.telefone = mascaraTelefone($event.target.value); $event.target.value = form.telefone"
+            type="tel"
+            inputmode="tel"
+            autocomplete="tel"
+            placeholder="(92) 90000-0000"
+            maxlength="15"
+            required
+          />
+        </label>
 
-      <input
-        v-model="form.email"
-        type="email"
-        placeholder="Email"
-        required
-      />
+        <label class="campo">
+          <span>Email</span>
+          <input
+            v-model="form.email"
+            type="email"
+            inputmode="email"
+            autocomplete="email"
+            required
+          />
+        </label>
+      </div>
 
-      <input
-        v-model="form.alunos"
-        type="number"
-        :placeholder="textos[idioma].alunos"
-        required
-      />
+      <div class="linha-dupla">
+        <label class="campo">
+          <span>{{ textos[idioma].alunos }}</span>
+          <input
+            v-model="form.alunos"
+            type="number"
+            inputmode="numeric"
+            min="0"
+            max="999"
+            required
+          />
+        </label>
 
-      <input
-        v-model="form.professores"
-        type="number"
-        :placeholder="textos[idioma].professores"
-        required
-      />
+        <label class="campo">
+          <span>{{ textos[idioma].professores }}</span>
+          <input
+            v-model="form.professores"
+            type="number"
+            inputmode="numeric"
+            min="0"
+            max="999"
+            required
+          />
+        </label>
+      </div>
 
-      <input
-        v-model="form.data"
-        type="date"
-        required
-      />
+      <div class="linha-dupla">
+        <label class="campo">
+          <span>{{ textos[idioma].dataVisita }}</span>
+          <input
+            v-model="form.data"
+            type="date"
+            :min="dataMinima"
+            :max="dataMaxima"
+            :class="{ invalido: erroData }"
+            required
+          />
+        </label>
 
-      <select v-model="form.horario" required>
-        <option disabled value="">{{ textos[idioma].selecioneHorario }}</option>
-        <option value="08:00">08:00</option>
-        <option value="10:00">10:00</option>
-        <option value="14:00">14:00</option>
-      </select>
+        <label class="campo">
+          <span>{{ textos[idioma].horarioVisita }}</span>
+          <select v-model="form.horario" required>
+            <option disabled value="">{{ textos[idioma].selecioneHorario }}</option>
+            <option value="08:00">08:00</option>
+            <option value="10:00">10:00</option>
+            <option value="14:00">14:00</option>
+          </select>
+        </label>
+      </div>
 
-      <select v-model="form.tipoVisita" required>
-        <option disabled value="">{{ textos[idioma].tipoVisita }}</option>
-        <option value="Visita Guiada">{{ textos[idioma].visitaGuiada }}</option>
-        <option value="Visita Livre">{{ textos[idioma].visitaLivre }}</option>
-        <option value="Oficina Educativa">{{ textos[idioma].oficinaEducativa }}</option>
-      </select>
+      <p v-if="erroData" class="erro-campo" role="alert">{{ erroData }}</p>
 
-      <textarea
-        v-model="form.observacoes"
-        :placeholder="textos[idioma].observacoes">
-      </textarea>
+      <label class="campo">
+        <span>{{ textos[idioma].tipoVisita }}</span>
+        <select v-model="form.tipoVisita" required>
+          <option disabled value="">{{ textos[idioma].selecione }}</option>
+          <option value="Visita Guiada">{{ textos[idioma].visitaGuiada }}</option>
+          <option value="Visita Livre">{{ textos[idioma].visitaLivre }}</option>
+          <option value="Oficina Educativa">{{ textos[idioma].oficinaEducativa }}</option>
+        </select>
+      </label>
+
+      <label class="campo">
+        <span>{{ textos[idioma].observacoes }} <small>({{ textos[idioma].opcional }})</small></span>
+        <textarea
+          v-model="form.observacoes"
+          :placeholder="textos[idioma].observacoesDica">
+        </textarea>
+      </label>
 
       <button type="submit" :disabled="loading">
         {{ loading ? textos[idioma].enviando : textos[idioma].enviarSolicitacao }}
@@ -106,7 +164,7 @@
 
         <div>
           <strong>📅 {{ textos[idioma].data }}</strong>
-          {{ item.data }}
+          {{ formatarData(item.data) }}
         </div>
 
         <div>
@@ -138,7 +196,7 @@
 </template>
 
 <script setup>
-import { reactive, ref, onMounted } from "vue"
+import { computed, reactive, ref, onMounted } from "vue"
 
 import {
   collection,
@@ -161,7 +219,15 @@ const textos = {
     telefone: "Telefone",
     alunos: "Qtd. de Alunos",
     professores: "Qtd. de Professores",
-    selecioneHorario: "Selecione o horário",
+    selecioneHorario: "Selecione",
+    selecione: "Selecione",
+    dataVisita: "Data da visita",
+    horarioVisita: "Horário",
+    opcional: "opcional",
+    observacoesDica: "Ex.: série dos alunos, necessidades de acessibilidade…",
+    cnpjInvalido: "Digite os 14 números do CNPJ",
+    dataPassada: "Escolha uma data a partir de amanhã.",
+    dataSegunda: "O museu não abre às segundas-feiras. Escolha outra data.",
     tipoVisita: "Tipo de visita",
     visitaGuiada: "Visita Guiada",
     visitaLivre: "Visita Livre",
@@ -187,7 +253,15 @@ const textos = {
     telefone: "Phone",
     alunos: "Number of Students",
     professores: "Number of Teachers",
-    selecioneHorario: "Select a time",
+    selecioneHorario: "Select",
+    selecione: "Select",
+    dataVisita: "Visit date",
+    horarioVisita: "Time",
+    opcional: "optional",
+    observacoesDica: "E.g.: students' grade, accessibility needs…",
+    cnpjInvalido: "Enter the 14 digits of the CNPJ",
+    dataPassada: "Choose a date from tomorrow onwards.",
+    dataSegunda: "The museum is closed on Mondays. Please choose another date.",
     tipoVisita: "Visit type",
     visitaGuiada: "Guided Visit",
     visitaLivre: "Free Visit",
@@ -226,6 +300,53 @@ const form = reactive({
   observacoes: ""
 })
 
+// 📅 Datas permitidas: de amanhã até 1 ano à frente, sem segundas-feiras
+function isoLocal(d) {
+  const p = n => String(n).padStart(2, "0")
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`
+}
+
+const amanha = new Date()
+amanha.setDate(amanha.getDate() + 1)
+const daquiUmAno = new Date()
+daquiUmAno.setFullYear(daquiUmAno.getFullYear() + 1)
+
+const dataMinima = isoLocal(amanha)
+const dataMaxima = isoLocal(daquiUmAno)
+
+const erroData = computed(() => {
+  if (!form.data) return ""
+  if (form.data < dataMinima) return textos[idioma.value].dataPassada
+  const [a, m, d] = form.data.split("-").map(Number)
+  if (new Date(a, m - 1, d).getDay() === 1) return textos[idioma.value].dataSegunda
+  return ""
+})
+
+// ✏️ Máscaras (só números, formatados enquanto digita)
+function mascaraCnpj(valor) {
+  const n = valor.replace(/\D/g, "").slice(0, 14)
+  return n
+    .replace(/^(\d{2})(\d)/, "$1.$2")
+    .replace(/^(\d{2})\.(\d{3})(\d)/, "$1.$2.$3")
+    .replace(/\.(\d{3})(\d)/, ".$1/$2")
+    .replace(/(\d{4})(\d)/, "$1-$2")
+}
+
+function mascaraTelefone(valor) {
+  const n = valor.replace(/\D/g, "").slice(0, 11)
+  if (n.length <= 2) return n.replace(/^(\d{1,2})/, "($1")
+  if (n.length <= 6) return n.replace(/^(\d{2})(\d+)/, "($1) $2")
+  if (n.length <= 10) return n.replace(/^(\d{2})(\d{4})(\d+)/, "($1) $2-$3")
+  return n.replace(/^(\d{2})(\d{5})(\d+)/, "($1) $2-$3")
+}
+
+// Data no formato brasileiro para a lista
+function formatarData(iso) {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso
+  const [a, m, d] = iso.split("-")
+  return `${d}/${m}/${a}`
+}
+
 async function carregarAgendamentos() {
   try {
     const snapshot = await getDocs(collection(db, "agendamentos"))
@@ -263,6 +384,10 @@ async function verificarDisponibilidade() {
 async function enviarFormulario() {
 
   mensagem.value = ""
+
+  // Não envia com data inválida (passada ou segunda-feira)
+  if (erroData.value) return
+
   loading.value = true
 
   try {
@@ -401,6 +526,74 @@ textarea {
   resize: vertical;
   min-height: 120px;
   line-height: 1.6;
+}
+
+/* Todos os campos usam a fonte do site (o textarea vinha em fonte monoespaçada) */
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* RÓTULOS */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.campo > span {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.campo small {
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+/* Dois campos lado a lado (empilha em telas pequenas) */
+.linha-dupla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+@media (max-width: 560px) {
+  .linha-dupla {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* iPhone: campo de data vazio fica sem altura e desalinhado */
+input[type="date"] {
+  min-height: 3.4rem;
+  display: block;
+}
+
+@supports (-webkit-touch-callout: none) {
+  input[type="date"] {
+    -webkit-appearance: none;
+    appearance: none;
+    text-align: left;
+  }
+}
+
+input.invalido {
+  border-color: #b91c1c;
+}
+
+.erro-campo {
+  margin-top: -8px;
+  color: #b91c1c;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+:global(html.dark) .erro-campo {
+  color: #f87171;
 }
 
 /* BOTÃO */
